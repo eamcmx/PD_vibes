@@ -22,31 +22,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # One-shot cleanup: the first two releases were tagged against commits
-      # that have since been rewritten, so their tags still referenced orphaned
-      # history. Removing the release also removes the tag. Once gone this is a
-      # no-op, and run numbers only ever increase so these names cannot recur.
-      - name: Remove legacy releases and tags
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          for t in apk-1 v2; do
-            if gh release view "$t" >/dev/null 2>&1; then
-              gh release delete "$t" --yes --cleanup-tag
-              echo "removed release and tag $t"
-            else
-              echo "$t already absent"
-            fi
-          done
-          # The apk branch was a workaround for fetching builds out of a private
-          # repo. The repo is public and release assets download anonymously, so
-          # it serves no purpose and is the only ref not authored by the owner.
-          if git ls-remote --exit-code --heads origin apk >/dev/null 2>&1; then
-            git push origin --delete apk && echo "deleted the apk branch"
-          else
-            echo "apk branch already absent"
-          fi
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
