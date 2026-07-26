@@ -4,8 +4,37 @@ Ten synthesised tracks — ambient and rhythmic cueing — plus the Android play
 ships them. 2h 10m of audio, all generated from source. No samples, no recordings,
 no third-party material.
 
-**[Download the app →](https://github.com/eamcmx/PD_vibes/releases/latest)**
-(`Golden.apk`, Android 8.0+, every track built in)
+## Downloads
+
+Everything is free, needs no account, and works on any device.
+
+**[→ The releases page](https://github.com/eamcmx/PD_vibes/releases/latest)** — the app,
+the whole album as a zip, and every track as its own file, all attached to the latest
+release.
+
+| Want | Link |
+|---|---|
+| **The Android app** | [`Golden.apk`](https://github.com/eamcmx/PD_vibes/releases/latest/download/Golden.apk) · ~80 MB · Android 8.0+ · every track built in |
+| **All ten tracks** | [`PD_vibes-audio.zip`](https://github.com/eamcmx/PD_vibes/releases/latest/download/PD_vibes-audio.zip) · ~71 MB |
+| **One track** | pick from the table below |
+
+### Individual tracks
+
+| # | Track | Length | For | Download |
+|---|---|---|---|---|
+| 01 | Golden | 12:00 | Relaxing | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/01-golden.mp3) |
+| 02 | Restorative | 15:00 | Warm, enveloping | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/02-restorative.mp3) |
+| 03 | Focus | 25:00 | Concentration | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/03-focus.mp3) |
+| 04 | Descent | 30:00 | Sleep | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/04-descent.mp3) |
+| 05 | Cadence 100 | 10:00 | Walking · 100 steps/min | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/05-cadence-100.mp3) |
+| 06 | Cadence 110 | 10:00 | Walking · 110 steps/min | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/06-cadence-110.mp3) |
+| 07 | Cadence 120 | 10:00 | Walking · 120 steps/min | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/07-cadence-120.mp3) |
+| 08 | Unfreeze | 3:00 | Short, strong cue | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/08-unfreeze.mp3) |
+| 09 | Motion | 15:00 | Exercise · 128 bpm | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/09-motion.mp3) |
+| 10 | Womb | 21:00 | Intrauterine soundscape | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/10-womb.mp3) |
+
+These `latest/download/` links always point at the newest build, so they never go stale.
+The tracks also live in [`audio/`](audio) if you'd rather browse the repository.
 
 ---
 

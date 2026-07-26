@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PD Vibes — free tracks and player</title>
+<meta name="description" content="Ten synthesised ambient and walking-cue tracks, free to download, plus an Android player. Not a medical product.">
+<style>
+  :root{
+    --bg:#faf9f7; --fg:#1b1a18; --muted:#5f5c56; --line:#e2ded7;
+    --card:#ffffff; --gold:#9a7a2e; --gold-soft:#f3ecdb;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --bg:#111114; --fg:#eceae6; --muted:#a3a09a; --line:#2b2b31;
+      --card:#191920; --gold:#d4ae5c; --gold-soft:#282216;
+    }
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--fg);
+    font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:32px 20px 72px}
+  header{margin-bottom:8px}
+  h1{font-size:2.1rem; margin:0 0 4px; letter-spacing:.02em}
+  .sub{color:var(--muted); margin:0 0 28px}
+  h2{font-size:1.25rem; margin:40px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line)}
+  a{color:var(--gold)}
+
+  .app{
+    display:block; background:var(--gold-soft); border:1px solid var(--line);
+    border-radius:14px; padding:20px; text-decoration:none; color:inherit;
+    margin-bottom:8px;
+  }
+  .app strong{display:block; font-size:1.15rem; color:var(--gold)}
+  .app span{color:var(--muted); font-size:.95rem}
+
+  .track{
+    background:var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:16px 18px; margin-bottom:12px;
+  }
+  .row{display:flex; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .name{font-weight:650; font-size:1.1rem}
+  .len{color:var(--muted); font-size:.9rem; margin-left:auto}
+  .what{color:var(--muted); font-size:.95rem; margin:2px 0 10px}
+  audio{width:100%; height:40px; margin-bottom:10px}
+  .dl{
+    display:inline-block; min-height:44px; line-height:44px; padding:0 20px;
+    border:1px solid var(--line); border-radius:10px; text-decoration:none;
+    color:var(--gold); font-weight:600; font-size:.95rem;
+  }
+  .cue{border-left:4px solid var(--gold)}
+
+  .note{
+    background:var(--card); border:1px solid var(--line);
+    border-left:4px solid var(--gold); border-radius:10px;
+    padding:16px 18px; margin:24px 0; font-size:.95rem;
+  }
+  .note p{margin:0 0 10px} .note p:last-child{margin:0}
+  ul{padding-left:20px} li{margin-bottom:8px}
+  footer{margin-top:48px; padding-top:20px; border-top:1px solid var(--line);
+         color:var(--muted); font-size:.9rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>PD Vibes</h1>
+  <p class="sub">Ten synthesised tracks — ambient and walking cues — and an Android player.
+  Free, no account, no tracking.</p>
+</header>
+
+<div class="note">
+  <p><strong>This is not a medical product.</strong> Nothing here treats, diagnoses, cures
+  or prevents any disease. It has not been evaluated by any regulator and is not a medical
+  device.</p>
+  <p>It is meant to sit <em>alongside</em> medical care, never in place of it. Do not stop,
+  start or change any prescribed medication because of anything here. Talk to your
+  physiotherapist or neurologist before using the walking-cue tracks, especially if you
+  have balance problems or a history of falls.</p>
+</div>
+
+<h2>The app</h2>
+<a class="app" href="https://github.com/eamcmx/PD_vibes/releases/latest/download/Golden.apk">
+  <strong>Download Golden.apk →</strong>
+  <span>~80 MB · Android 8.0+ · all ten tracks built in · no network access, no file
+  permissions. Open it on the phone and allow installs from unknown sources.</span>
+</a>
+<p class="sub" style="font-size:.9rem">
+  Oversized controls throughout, nothing behind a swipe or a long-press, and playback
+  continues with the screen off and the phone in a pocket.
+</p>
+
+<h2>Individual tracks</h2>
+<p class="sub" style="font-size:.95rem">Press play to listen here, or download just the
+one you want. Or take
+<a href="https://github.com/eamcmx/PD_vibes/releases/latest/download/PD_vibes-audio.zip">all ten as a zip</a>.</p>
+
+<div id="tracks"></div>
+
+<h2>About the walking cues</h2>
+<p>Tracks 05–09 are rhythmic auditory cueing tracks. Walking to a steady external beat has
+a real research literature in Parkinson's, with measured improvements in stride length and
+gait speed, and it is used in clinical gait rehabilitation. One click per step; the accent
+falls on every second click, marking a full stride.</p>
+<ul>
+  <li><strong>Find your own cadence first.</strong> Count your steps over 30 seconds at a
+  normal pace and double it. Pick the track at or just above that number.</li>
+  <li><strong>Do not chase a faster tempo.</strong> A cue set above what you can manage is
+  a fall risk, not a target.</li>
+  <li><strong>Be careful with headphones outdoors.</strong> Sealed headphones mask traffic
+  at exactly the moment your attention is on walking. One earbud or bone conduction is
+  safer near roads.</li>
+</ul>
+<p>The other five tracks are music. Their names describe intended mood, not physiological
+effect — φ-derived frequencies do not resonate with tissue or heal anything.</p>
+
+<footer>
+  Everything is generated from source — no samples, no recordings. Code, full explanation
+  and the honest account of what is and isn't evidenced are in the
+  <a href="https://github.com/eamcmx/PD_vibes">repository</a>.
+  Free to use, adapt and share. Provided as-is, with no warranty.
+</footer>
+
+</div>
+
+<script>
+// One place to change a filename, rather than ten blocks of near-identical markup.
+const BASE = "https://github.com/eamcmx/PD_vibes/releases/latest/download/";
+const TRACKS = [
+  ["01-golden.mp3",       "Golden",      "12:00", "Relaxing", false],
+  ["02-restorative.mp3",  "Restorative", "15:00", "Warm, enveloping", false],
+  ["03-focus.mp3",        "Focus",       "25:00", "Concentration", false],
+  ["04-descent.mp3",      "Descent",     "30:00", "Sleep", false],
+  ["05-cadence-100.mp3",  "Cadence 100", "10:00", "Walking · 100 steps per minute", true],
+  ["06-cadence-110.mp3",  "Cadence 110", "10:00", "Walking · 110 steps per minute", true],
+  ["07-cadence-120.mp3",  "Cadence 120", "10:00", "Walking · 120 steps per minute", true],
+  ["08-unfreeze.mp3",     "Unfreeze",    "3:00",  "Short, strong cue", true],
+  ["09-motion.mp3",       "Motion",      "15:00", "Exercise · 128 bpm", true],
+  ["10-womb.mp3",         "Womb",        "21:00", "Intrauterine soundscape", false],
+];
+
+const host = document.getElementById("tracks");
+for (const [file, name, len, what, cue] of TRACKS) {
+  const el = document.createElement("div");
+  el.className = "track" + (cue ? " cue" : "");
+  const url = BASE + file;
+  el.innerHTML =
+    '<div class="row"><span class="name"></span><span class="len"></span></div>' +
+    '<div class="what"></div>' +
+    '<audio controls preload="none"></audio>' +
+    '<a class="dl" download>Download</a>';
+  el.querySelector(".name").textContent = name;
+  el.querySelector(".len").textContent = len;
+  el.querySelector(".what").textContent = what;
+  el.querySelector("audio").src = url;
+  const a = el.querySelector(".dl");
+  a.href = url;
+  a.setAttribute("download", file);
+  a.textContent = "Download " + file;
+  host.appendChild(el);
+}
+
+// Only one track should ever be audible at a time.
+document.addEventListener("play", e => {
+  for (const a of document.querySelectorAll("audio")) if (a !== e.target) a.pause();
+}, true);
+</script>
+</body>
+</html>

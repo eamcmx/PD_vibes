@@ -67,27 +67,38 @@ jobs:
           path: Golden.apk
           retention-days: 90
 
+      - name: Package the audio
+        run: |
+          # Stored, not deflated -- MP3 is already compressed, so deflating it
+          # again costs build time and saves essentially nothing.
+          zip -0 -q -j PD_vibes-audio.zip audio/*.mp3 audio/Golden.m3u
+          ls -lh PD_vibes-audio.zip
+
+      - name: Write release notes
+        run: |
+          {
+            echo "Every track is attached below as its own file. Take one, take the zip, or take the app."
+            echo
+            echo "| File | What it is |"
+            echo "|---|---|"
+            echo "| \`Golden.apk\` | The Android app, $(du -h Golden.apk | cut -f1). All ten tracks built in. Android 8.0+. |"
+            echo "| \`PD_vibes-audio.zip\` | All ten MP3s plus the playlist, $(du -h PD_vibes-audio.zip | cut -f1). |"
+            for f in audio/*.mp3; do
+              echo "| \`$(basename "$f")\` | $(du -h "$f" | cut -f1) |"
+            done
+            echo
+            echo "**Installing the app:** open the APK on the phone and allow installs from unknown sources when prompted. It needs no network access and no file permissions."
+            echo
+            echo "Not a medical product. Nothing here treats, diagnoses, cures or prevents any disease, and nothing here is a reason to change prescribed medication. Please read the safety notes in the README before using the walking-cue tracks."
+          } > release-notes.md
+          cat release-notes.md
+
       - name: Publish release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "apk-${{ github.run_number }}" Golden.apk \
-            --title "Golden ${{ github.run_number }}" \
-            --notes "Debug-signed APK, $(du -h Golden.apk | cut -f1). Install by opening it on the phone and allowing installs from unknown sources. Contains all 10 tracks -- no network access, no file management."
-
-      # Release assets on a private repo need an authenticated browser session,
-      # which makes them awkward to fetch from anywhere that only has git access.
-      # An orphan branch carrying just the APK is reachable over plain git.
-      # Force-pushed each build, so history never accumulates 80 MB binaries.
-      - name: Mirror the APK to the apk branch
-        run: |
-          mkdir /tmp/apkbranch && cd /tmp/apkbranch
-          cp "$GITHUB_WORKSPACE/Golden.apk" .
-          git init -q -b apk
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Golden.apk
-          git commit -q -m "APK build ${{ github.run_number }} (${{ github.sha }})"
-          git push -q -f \
-            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk
-          echo "pushed $(du -h Golden.apk | cut -f1) to the apk branch"
+          gh release create "v${{ github.run_number }}" \
+            Golden.apk PD_vibes-audio.zip audio/*.mp3 \
+            --title "PD Vibes ${{ github.run_number }}" \
+            --notes-file release-notes.md
+          echo "published v${{ github.run_number }}: apk + zip + $(ls audio/*.mp3 | wc -l) tracks"
