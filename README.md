@@ -1,7 +1,7 @@
 # PD Vibes
 
-Ten synthesised tracks — ambient and rhythmic cueing — plus the Android player that
-ships them. 2h 10m of audio, all generated from source. No samples, no recordings,
+Thirteen synthesised tracks — ambient, rhythmic cueing and binaural — plus the Android
+player that ships them. 3h 03m of audio, all generated from source. No samples, no recordings,
 no third-party material.
 
 ## Downloads
@@ -15,7 +15,7 @@ release.
 | Want | Link |
 |---|---|
 | **The Android app** | [`Golden.apk`](https://github.com/eamcmx/PD_vibes/releases/latest/download/Golden.apk) · ~80 MB · Android 8.0+ · every track built in |
-| **All ten tracks** | [`PD_vibes-audio.zip`](https://github.com/eamcmx/PD_vibes/releases/latest/download/PD_vibes-audio.zip) · ~71 MB |
+| **All thirteen tracks** | [`PD_vibes-audio.zip`](https://github.com/eamcmx/PD_vibes/releases/latest/download/PD_vibes-audio.zip) · ~110 MB |
 | **One track** | pick from the table below |
 
 ### Individual tracks
@@ -74,7 +74,7 @@ rehabilitation. That is why those five exist, and why their timing is verified t
 millisecond rather than eyeballed. This project does not add to that evidence; it just
 tries to implement the idea carefully.
 
-**Tracks 01–04 and 10 are music.** Their names describe intended mood, not
+**Tracks 01–04 and 10–13 are music.** Their names describe intended mood, not
 physiological effect. φ-derived frequencies sound the way they sound. They do not
 resonate with tissue, correct anything, or carry healing properties, and any claim that
 particular frequencies do is not supported by physics or physiology.
@@ -97,6 +97,8 @@ worth something. It is still not medicine.
 - **Stop if anything hurts, or if you feel unsteady, dizzy or disoriented.**
 - Track 04 and track 10 are intended for lying down. Don't use them while driving or
   operating anything.
+- **Tracks 11–13 move sound around your head.** If you are prone to dizziness or feel
+  disoriented by them, stop. Don't listen to them while walking or standing.
 
 Provided as-is, with no warranty of any kind, express or implied.
 
@@ -116,6 +118,9 @@ Provided as-is, with no warranty of any kind, express or implied.
 | 08 | Unfreeze | 3:00 | Short, strong cue |
 | 09 | Motion | 15:00 | Exercise · 128 bpm |
 | 10 | Womb | 21:00 | Intrauterine soundscape |
+| 11 | Orbit | 18:00 | Binaural · headphones |
+| 12 | Interior | 15:00 | Binaural · headphones |
+| 13 | Expanse | 20:00 | Binaural · headphones |
 
 ### Using the cueing tracks
 
