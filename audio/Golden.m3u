@@ -1,0 +1,23 @@
+#EXTM3U
+#PLAYLIST:Golden
+
+#EXTINF:720,Golden — relaxing
+01-golden.mp3
+#EXTINF:900,Restorative — warm, enveloping
+02-restorative.mp3
+#EXTINF:1500,Focus — concentration
+03-focus.mp3
+#EXTINF:1800,Descent — sleep
+04-descent.mp3
+#EXTINF:600,Cadence 100 — gait cueing, 100 steps/min
+05-cadence-100.mp3
+#EXTINF:600,Cadence 110 — gait cueing, 110 steps/min
+06-cadence-110.mp3
+#EXTINF:600,Cadence 120 — gait cueing, 120 steps/min
+07-cadence-120.mp3
+#EXTINF:180,Unfreeze — freezing rescue
+08-unfreeze.mp3
+#EXTINF:900,Motion — exercise tempo, 128 bpm
+09-motion.mp3
+#EXTINF:1260,Womb — intrauterine soundscape, maternal heart 74→66 bpm
+10-womb.mp3

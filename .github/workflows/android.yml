@@ -1,0 +1,93 @@
+name: Build APK
+
+# The dev container this project was written in cannot reach dl.google.com,
+# so the Android SDK, AGP and aapt2 are unavailable there. The build happens
+# here instead, where the SDK is preinstalled and the network is open.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'audio/*.mp3'
+      - '.github/workflows/android.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Confirm the audio is present
+        run: |
+          count=$(ls -1 audio/*.mp3 2>/dev/null | wc -l)
+          echo "found $count mp3 files"
+          if [ "$count" -lt 10 ]; then
+            echo "::error::expected 10 tracks, found $count -- the APK would ship incomplete"
+            exit 1
+          fi
+
+      - name: Build debug APK
+        working-directory: android
+        run: ./gradlew --no-daemon --stacktrace assembleDebug
+
+      - name: Verify the tracks made it into the APK
+        working-directory: android
+        run: |
+          APK=app/build/outputs/apk/debug/app-debug.apk
+          ls -lh "$APK"
+          packed=$(unzip -l "$APK" | grep -c 'assets/.*\.mp3' || true)
+          echo "mp3 files inside the APK: $packed"
+          if [ "$packed" -lt 10 ]; then
+            echo "::error::only $packed tracks packed into the APK"
+            exit 1
+          fi
+          cp "$APK" "$GITHUB_WORKSPACE/Golden.apk"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Golden-apk
+          path: Golden.apk
+          retention-days: 90
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "apk-${{ github.run_number }}" Golden.apk \
+            --title "Golden ${{ github.run_number }}" \
+            --notes "Debug-signed APK, $(du -h Golden.apk | cut -f1). Install by opening it on the phone and allowing installs from unknown sources. Contains all 10 tracks -- no network access, no file management."
+
+      # Release assets on a private repo need an authenticated browser session,
+      # which makes them awkward to fetch from anywhere that only has git access.
+      # An orphan branch carrying just the APK is reachable over plain git.
+      # Force-pushed each build, so history never accumulates 80 MB binaries.
+      - name: Mirror the APK to the apk branch
+        run: |
+          mkdir /tmp/apkbranch && cd /tmp/apkbranch
+          cp "$GITHUB_WORKSPACE/Golden.apk" .
+          git init -q -b apk
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Golden.apk
+          git commit -q -m "APK build ${{ github.run_number }} (${{ github.sha }})"
+          git push -q -f \
+            "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" apk
+          echo "pushed $(du -h Golden.apk | cut -f1) to the apk branch"

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Golden</string>
+    <string name="nothing_playing">Pick a track</string>
+    <string name="play">Play</string>
+    <string name="pause">Pause</string>
+    <string name="previous">Previous track</string>
+    <string name="next">Next track</string>
+    <string name="back30">&#8592; 30s</string>
+    <string name="fwd30">30s &#8594;</string>
+    <string name="repeat_off">Repeat: off</string>
+    <string name="repeat_all">Repeat: all</string>
+    <string name="repeat_one">Repeat: one</string>
+    <string name="sleep">Sleep timer</string>
+    <string name="sleep_set">Sleep: %1$d min</string>
+    <string name="sleep_title">Pause playback after</string>
+    <string name="sleep_off">Off</string>
+</resources>

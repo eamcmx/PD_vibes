@@ -1,0 +1,13 @@
+*.wav
+_*.f32
+__pycache__/
+.DS_Store
+
+# Android
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+# copied in from ../audio at build time by the copyAudio task
+android/app/src/main/assets/*.mp3
