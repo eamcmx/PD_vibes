@@ -24,6 +24,9 @@ object Tracks {
         Track("08-unfreeze.mp3", "Unfreeze", "Freezing episode", 180, true),
         Track("09-motion.mp3", "Motion", "Exercise · 128 bpm", 900, true),
         Track("10-womb.mp3", "Womb", "Intrauterine soundscape", 1260),
+        Track("11-orbit.mp3", "Orbit", "Binaural · headphones", 1080),
+        Track("12-interior.mp3", "Interior", "Binaural · headphones", 900),
+        Track("13-expanse.mp3", "Expanse", "Binaural · headphones", 1200),
     )
 
     fun uri(track: Track) = "asset:///${track.asset}"

@@ -32,6 +32,9 @@ release.
 | 08 | Unfreeze | 3:00 | Short, strong cue | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/08-unfreeze.mp3) |
 | 09 | Motion | 15:00 | Exercise · 128 bpm | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/09-motion.mp3) |
 | 10 | Womb | 21:00 | Intrauterine soundscape | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/10-womb.mp3) |
+| 11 | Orbit | 18:00 | Binaural · **headphones** | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/11-orbit.mp3) |
+| 12 | Interior | 15:00 | Binaural · **headphones** | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/12-interior.mp3) |
+| 13 | Expanse | 20:00 | Binaural · **headphones** | [mp3](https://github.com/eamcmx/PD_vibes/releases/latest/download/13-expanse.mp3) |
 
 These `latest/download/` links always point at the newest build, so they never go stale.
 The tracks also live in [`audio/`](audio) if you'd rather browse the repository.
@@ -120,6 +123,45 @@ One click per step, so each click is one foot. The accent falls on every second 
 marking a complete stride. Pick the tempo at or just above your own cadence.
 
 `08-unfreeze` is short deliberately — it is for breaking a freeze, not for walking to.
+
+## Tracks 11-13 — binaural
+
+**Wear headphones for these three.** They will not work on a speaker.
+
+Tracks 01-10 were built with amplitude panning and measure 0.98-1.00 interaural
+correlation with **zero** interaural time difference. That is near-mono, and it is the
+wrong cue for this material: below about 700 Hz the head is smaller than the wavelength,
+level differences between the ears are tiny, and localisation is carried almost entirely
+by **interaural time difference**. This album lives below 500 Hz.
+
+So sources in 11-13 are placed rather than panned:
+
+| | |
+|---|---|
+| ITD | Woodworth's formula, `(a/c)(θ + sin θ)`, head radius 8.75 cm — up to 0.66 ms |
+| Head shadow | Frequency-dependent level difference, small in the bass, growing above 1 kHz |
+| Distance | 1/r loss plus propagation delay r/c |
+| Doppler | Free — phase is `2πf(t − τ(t))`, so a moving τ *is* Doppler, at the right amount |
+| Reflections | Discrete early taps at Fibonacci milliseconds, each mirrored to its own azimuth |
+
+For a sinusoid a delay is just a phase offset, so all of this costs no delay lines, no
+interpolation and no filter state, and phase stays continuous across chunk boundaries.
+
+Measured: 544-612 µs of ITD, shifting continuously, against ~660 µs physiological
+maximum. Interaural correlation 0.72-0.87 where the originals sat at 0.99.
+
+- **Orbit** — each partial circles the head on a period in golden ratio to the others,
+  90s to 1000s. Being incommensurable, the spatial arrangement never repeats — the same
+  property that keeps the φ partial stack from settling into a beat, applied to position.
+- **Interior** — sources held close to the head with a φ-scaled frequency offset between
+  the ears, heard as a slow beat that seems to sit inside the skull. That is a
+  perceptual effect and nothing more; no claim is made about brainwaves.
+- **Expanse** — distance rather than direction, drifting between 1 and 10 metres with
+  audible Doppler on approach and retreat.
+
+**Trade-off, stated plainly:** real ITD width and perfect mono compatibility are in
+tension. These sum to mono with a 0.3-3.0 dB loss, by design — that is what having
+genuine interaural phase information means. Tracks 01-10 remain mono-safe.
 
 ## How it's built
 
