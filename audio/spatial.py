@@ -232,59 +232,145 @@ def render(spec):
 # -------------------------------------------------------------------- tracks
 
 ROOT = 110.0
-STACK = [ROOT * PHI ** k for k in range(6)]      # 110 .. 1220 Hz
+
+# The first cut of these tracks used the bare phi stack, which starts at 110 Hz.
+# Measured against Golden that gave 0.0% of energy below 100 Hz where Golden has
+# 55.9%, and they sounded thin and harsh because the phi partials are mutually
+# inharmonic -- fine as a quiet shimmer over a consonant foundation, unpleasant
+# as the whole piece. The foundation is back, with the same balance Golden uses.
+#
+# The bass also stays centred. Below ~80 Hz the ear can barely localise anyway,
+# ITD down there buys nothing, and a wandering sub just smears the low end.
+# Spatial movement belongs in the partials above it.
+def fly_by(t, f, t0, amp, span, arc_from, arc_to, r_near, decay, left, right):
+    """
+    A struck tone that travels past the listener.
+
+    Sustained tones localise poorly -- the auditory system places sound mainly
+    from onsets. These give it onsets to work with. The delay is applied to the
+    ENVELOPE as well as the carrier, because for a transient the arrival-time
+    difference of the attack is the cue; shifting only the phase would leave it
+    sitting in the middle of your head.
+    """
+    span_t = np.clip((t - t0) / span, 0.0, 1.0)
+    theta = arc_from + (arc_to - arc_from) * span_t
+    r = r_near + 2.6 * (2 * span_t - 1.0) ** 2
+    hit = half_itd(theta)
+    prop = r / C_SND
+    ild = shadow_db(f, theta)
+    for ear, sgn, g_ild in ((left, -1.0, -ild), (right, +1.0, +ild)):
+        d = t - t0 - prop + sgn * hit
+        live = (d >= 0) & (d < decay * 6)
+        dd = np.where(live, d, 0.0)
+        env = np.where(live, np.exp(-dd / decay) * (1 - np.exp(-dd / 0.004)), 0.0)
+        g = amp / np.maximum(r, 0.4) * 10.0 ** (g_ild / 40.0)
+        ear += g * env * (np.sin(2 * np.pi * f * dd)
+                          + 0.38 * np.sin(2 * np.pi * f * PHI * dd + 0.4)
+                          + 0.15 * np.sin(2 * np.pi * f * PHI ** 2 * dd + 1.1))
+
+
+def fly_schedule(dur, every=21.0):
+    """Fly-bys every ~21 s, alternating direction, pitch cycling the phi stack."""
+    out, k, tt = [], 0, 12.0
+    while tt < dur - 12.0:
+        left_to_right = (k % 2 == 0)
+        a = -2.2 if left_to_right else 2.2
+        b = 2.2 if left_to_right else -2.2
+        out.append((tt, ROOT * PHI ** (2 + k % 4), a, b,
+                    6.5 + 2.0 * (k % 3)))
+        tt += every * (1.0 + 0.28 * ((k * 7) % 5) / 4.0)
+        k += 1
+    return out
+
+
+# Only the sub and the root stay centred. Below ~80 Hz the ear cannot localise
+# anyway, ITD buys nothing there, and a wandering sub smears the low end.
+CENTRE = [(55.0, 0.42), (110.0, 0.36)]
+
+# Everything above it moves. The consonant fifth and octave stay louder than the
+# phi partials: the phi stack is mutually inharmonic and is pleasant as colour
+# over a consonant bed, harsh when it carries the piece. Balancing it this way
+# keeps the warmth while putting real energy into the band where ITD works --
+# roughly 150-700 Hz, where the head is still smaller than the wavelength.
+MOVING = [
+    (165.0, 0.24), (220.0, 0.20),                      # consonant, carry the body
+    (ROOT * PHI, 0.105), (ROOT * PHI ** 2, 0.085),     # 178, 288 Hz
+    (ROOT * PHI ** 3, 0.060), (ROOT * PHI ** 4, 0.034),
+    (ROOT * PHI ** 5, 0.020),
+]
+
+
+def centre_voice(t, left, right):
+    for f, amp in CENTRE:
+        place(t, f, amp, np.zeros_like(t), 1.15, left, right)
 
 
 def voice_orbit(t, left, right):
     """
-    Each partial circles the head on its own orbit, with periods in golden
-    ratio to one another: 90s, 146s, 236s, 382s, 618s, 1000s. Because those
-    are incommensurable, the spatial arrangement never repeats -- the same
-    reason the phi partial stack never settles into a beat pattern, applied
-    to position instead of frequency.
+    Warm centre held still, everything above it circling on periods in golden
+    ratio to one another: 70s, 113s, 183s, 297s, 480s, 777s, 1257s. Being
+    incommensurable, the arrangement never repeats.
     """
-    for i, f in enumerate(STACK):
-        period = 90.0 * PHI ** i
-        theta, r = orbit(t, period, i * 2.4, 1.6 + 0.45 * i,
-                         wobble=0.30, wob_rate=0.0037 / PHI ** i)
-        amp = 0.34 / (1.0 + 0.55 * i)
-        place_with_room(t, f, amp, theta, r, left, right, size=1.0, wet=0.75)
+    centre_voice(t, left, right)
+    for i, (f, amp) in enumerate(MOVING):
+        period = 11.0 * PHI ** i
+        theta, r = orbit(t, period, i * 2.4, 1.5 + 0.28 * i,
+                         wobble=0.20, wob_rate=0.0037 / PHI ** i)
+        place_with_room(t, f, amp, theta, r, left, right, size=1.0, wet=0.30)
+    for (t0, f, a, b, span) in _FLY_ORBIT:
+        if t[-1] < t0 or t[0] > t0 + span + 9.0:
+            continue
+        fly_by(t, f, t0, 0.34, span, a, b, 0.9, 2.1, left, right)
+
 
 
 def voice_interior(t, left, right):
     """
-    Sources held very close to the head, barely moving, each ear given a
-    slightly different frequency. The small offset is heard as a slow beat that
-    appears to sit inside the skull rather than in front of you -- a
-    perceptual, spatial effect. No claim is made about brainwaves.
-
-    Offsets are phi-scaled: 4.00, 2.47, 1.53, 0.94, 0.58, 0.36 Hz.
+    Sources close to the head, swinging wide but slowly. Only the three quietest
+    partials carry a frequency offset between the ears, all well under 1 Hz.
+    The first version put offsets of 0.36-4.0 Hz on every partial including the
+    loud ones and measured 34% amplitude fluctuation against Golden's 2%.
     """
-    for i, f in enumerate(STACK):
-        delta = 4.0 / PHI ** i
-        amp = 0.30 / (1.0 + 0.6 * i)
-        sway = 0.55 * np.sin(2 * np.pi * (0.0041 / PHI ** i) * t + i)
-        hit = half_itd(sway)
-        near = 0.34 + 0.05 * i
-        g = amp / near
-        left += g * np.sin(2 * np.pi * (f - delta / 2) * (t - hit))
-        right += g * np.sin(2 * np.pi * (f + delta / 2) * (t + hit))
+    centre_voice(t, left, right)
+    for i, (f, amp) in enumerate(MOVING):
+        sway = 1.30 * np.sin(2 * np.pi * (0.055 / PHI ** i) * t + i * 1.7)
+        if i >= 4:
+            delta = 0.34 / PHI ** (i - 4)      # 0.34, 0.21, 0.13 Hz
+            hit = half_itd(sway)
+            g = amp / 0.80
+            left += g * np.sin(2 * np.pi * (f - delta / 2) * (t - hit))
+            right += g * np.sin(2 * np.pi * (f + delta / 2) * (t + hit))
+        else:
+            place(t, f, amp, sway, 0.80, left, right)
+    for (t0, f, a, b, span) in _FLY_INTERIOR:
+        if t[-1] < t0 or t[0] > t0 + span + 9.0:
+            continue
+        fly_by(t, f, t0, 0.26, span, a, b, 0.9, 2.1, left, right)
+
 
 
 def voice_expanse(t, left, right):
     """
-    Distance rather than direction. Sources drift from close to far and back
-    across minutes; because propagation delay r/c is part of the phase, the
-    approach and retreat carry real Doppler at exactly the right magnitude.
-    A larger room scales the reflection pattern out with them.
+    Distance rather than direction. The centre stays close; everything above it
+    drifts between 2 and 9 metres. Propagation delay is part of the phase, so
+    approach and retreat carry real Doppler.
     """
-    for i, f in enumerate(STACK):
-        period = 210.0 * PHI ** i
-        theta = 2 * np.pi * t / (period * 2.7) + i * 1.9
-        r = 5.5 + 4.4 * np.sin(2 * np.pi * t / period + i * 0.8)
-        amp = 1.35 / (1.0 + 0.5 * i)
-        place_with_room(t, f, amp, theta, r, left, right, size=2.6, wet=1.0)
+    centre_voice(t, left, right)
+    for i, (f, amp) in enumerate(MOVING):
+        period = 26.0 * PHI ** i
+        theta = 2 * np.pi * t / (period * 2.3) + i * 1.9
+        r = 5.5 + 3.5 * np.sin(2 * np.pi * t / period + i * 0.8)
+        place_with_room(t, f, amp * 5.5, theta, r, left, right, size=2.6, wet=0.50)
+    for (t0, f, a, b, span) in _FLY_EXPANSE:
+        if t[-1] < t0 or t[0] > t0 + span + 9.0:
+            continue
+        fly_by(t, f, t0, 0.4, span, a, b, 0.9, 2.1, left, right)
 
+
+
+_FLY_ORBIT = fly_schedule(1080.0, 19.0)
+_FLY_INTERIOR = fly_schedule(900.0, 27.0)
+_FLY_EXPANSE = fly_schedule(1200.0, 23.0)
 
 TRACKS = [
     dict(slug="11-orbit", title="Orbit", track=11, dur=1080.0, seed=1123,
